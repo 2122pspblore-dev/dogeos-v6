@@ -1,6 +1,13 @@
- services:
+services:
   - type: web
-    name: educational-website
-    env: node
+    name: dogeub-wisp
+    runtime: node
     plan: free
-    startCommand: npm install && npm run build && node server.js
+    buildCommand: npm ci && npm run build
+    startCommand: node server.js
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: BARE
+        value: "true"

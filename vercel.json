@@ -2,6 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
+      "source": "/wisp/",
+      "destination": "/api/wisp"
+    },
+    {
       "source": "/api/:path*",
       "destination": "https://dogeubos.2122pspblore.workers.dev/api/:path*"
     },

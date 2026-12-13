@@ -56,7 +56,10 @@ const SearchContainer = memo(function SearchContainer({ logo = true, cls, nav = 
       }));
     } else {
       const destination = navigating.process(strin);
-      if (destination && /^https?:\/\//i.test(destination)) {
+      if (!destination) return;
+      if (typeof navigating.go === 'function') {
+        navigating.go(navigating.id, destination);
+      } else {
         window.open(destination, '_blank', 'noopener,noreferrer');
       }
     }

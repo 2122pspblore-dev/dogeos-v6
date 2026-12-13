@@ -85,9 +85,7 @@ const Omnibox = () => {
   useEffect(() => {
     if (state?.url && activeTab) {
       const destination = process(state.url, false, options.prType || 'auto', options.engine || undefined);
-      if (destination && (destination.startsWith('http://') || destination.startsWith('https://'))) {
-        window.open(destination, '_blank', 'noopener,noreferrer');
-      }
+      if (destination && activeTab) updateUrl(activeTab.id, destination);
       navigate('.', { replace: true, state: {} });
     }
   }, [state?.url, activeTab?.id]);
@@ -135,9 +133,7 @@ const Omnibox = () => {
           onKeyDown={(e) => {
             if (e.key === 'Enter' && activeTab && input.length !== 0) {
               const destination = process(input, false, options.prType || 'auto', options.engine || undefined);
-              if (destination && (destination.startsWith('http://') || destination.startsWith('https://'))) {
-                window.open(destination, '_blank', 'noopener,noreferrer');
-              }
+              if (destination) updateUrl(activeTab.id, destination);
               inputRef.current.blur();
             }
           }}

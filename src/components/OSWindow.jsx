@@ -4,17 +4,17 @@ import { Minus, Maximize2, X, LayoutGrid, Monitor } from 'lucide-react';
 import './OSWindow.css';
 
 const TITLES = [
-  [/^\/$/, 'DOGEUB Desktop'], [/^\/materials/, 'Apps'], [/^\/docs/, 'Games & Resources'],
+  [/^\/$/, 'NebulaOS Desktop'], [/^\/materials/, 'Apps'], [/^\/docs/, 'Games & Resources'],
   [/^\/search/, 'Browser'], [/^\/settings/, 'Settings'], [/^\/recommended/, 'Recommended'],
   [/^\/files/, 'DogeFiler'], [/^\/shortcuts/, 'Keyboard Shortcuts'], [/^\/messages/, 'Doge Messages'],
   [/^\/dashboard/, 'Dashboard Studio'], [/^\/toolbox/, 'Toolbox'], [/^\/pc-center/, 'PC Center'],
   [/^\/game-library/, 'Game Library'], [/^\/student-center/, 'Student Center'], [/^\/social/, 'Social Center'],
   [/^\/remote-desktop/, 'Remote Desktop'], [/^\/collaboration-center/, 'Collaboration Center'],
-  [/^\/office\/word/, 'DOGEUB Writer'], [/^\/office\/sheet/, 'DOGEUB Sheets'],
-  [/^\/office\/slides/, 'DOGEUB Slides'], [/^\/office/, 'DOGEUB Office'], [/^\/profile/, 'Profile'],
+  [/^\/office\/word/, 'NebulaOS Writer'], [/^\/office\/sheet/, 'NebulaOS Sheets'],
+  [/^\/office\/slides/, 'NebulaOS Slides'], [/^\/office/, 'NebulaOS Office'], [/^\/profile/, 'Profile'],
 ];
 
-const titleFor = (path) => TITLES.find(([pattern]) => pattern.test(path))?.[1] || 'DOGEUB App';
+const titleFor = (path) => TITLES.find(([pattern]) => pattern.test(path))?.[1] || 'NebulaOS App';
 const readLayout = () => {
   try {
     const version = window.localStorage.getItem('dogeub-app-layout-version');

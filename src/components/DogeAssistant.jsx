@@ -24,7 +24,7 @@ export default function DogeAssistant() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
   const [listening, setListening] = useState(false);
-  const [messages, setMessages] = useState([{ role: 'assistant', text: 'Yo! I’m Doge, your DogeUB control center. Tell me what you want to do in plain English: change the look, tweak settings, open a page, search the web, or launch a DogeUB tool. I’ll tell you when something needs to be done manually.' }]);
+  const [messages, setMessages] = useState([{ role: 'assistant', text: 'Yo! I’m Doge, your NebulaOS control center. Tell me what you want to do in plain English: change the look, tweak settings, open a page, search the web, or launch a NebulaOS tool. I’ll tell you when something needs to be done manually.' }]);
   const [status, setStatus] = useState('Ready');
   const bottomRef = useRef(null);
   const recognitionRef = useRef(null);
@@ -133,7 +133,7 @@ export default function DogeAssistant() {
               break;
             }
             case 'reset_appearance': {
-              if (window.confirm('Reset DogeUB appearance and layout preferences to defaults? This will not delete notes or files.')) {
+              if (window.confirm('Reset NebulaOS appearance and layout preferences to defaults? This will not delete notes or files.')) {
                 updateOption({ theme: 'default', type: 'dark', bgColor: '#111827', siteTextColor: '#a0b0c8', bgDesign: 'None', petBuddyEnabled: true, showTb: true, shrinkHeader: false, itemsPerPage: 20 }); executed++;
               }
               break;
@@ -152,24 +152,24 @@ export default function DogeAssistant() {
     setStatus('Working…');
 
     if (/^(help|commands|what can you do|show commands|capabilities)$/.test(lower)) {
-      say('Here’s what I can do right now:\n\n• Appearance: switch themes, change background color, toggle compact header\n• Layout: show/hide the tabs bar and Pet Buddy; choose how many apps appear per page\n• Search: change the search engine or search for something\n• Navigation: Home, Browser, Apps, Docs, Recommended, Settings\n• Tools: open Doge Hub or OS Studio\n• Utilities: show current settings, reset DogeUB appearance preferences, go back, or reload\n\nI can only control features exposed by this DogeUB browser app. I can’t control your actual Windows PC or operate every website.');
+      say('Here’s what I can do right now:\n\n• Appearance: switch themes, change background color, toggle compact header\n• Layout: show/hide the tabs bar and Pet Buddy; choose how many apps appear per page\n• Search: change the search engine or search for something\n• Navigation: Home, Browser, Apps, Docs, Recommended, Settings\n• Tools: open Doge Hub or OS Studio\n• Utilities: show current settings, reset NebulaOS appearance preferences, go back, or reload\n\nI can only control features exposed by this NebulaOS browser app. I can’t control your actual Windows PC or operate every website.');
       return;
     }
 
     if (/\b(show|list|what are|check|view)\b/.test(lower) && /settings|preferences|configuration/.test(lower)) {
       const currentTheme = themeConfig.find((item) => item.value.theme === options.theme)?.option || options.theme || 'Midnight';
       const engine = searchConfig.find((item) => item.value.engine === options.engine)?.option || options.engineName || 'Default';
-      say('Your current DogeUB settings:\n• Theme: ' + currentTheme + '\n• Search engine: ' + engine + '\n• Pet Buddy: ' + (options.petBuddyEnabled === false ? 'Off' : 'On/default') + '\n• Tabs bar: ' + (options.showTb === false ? 'Hidden' : 'Visible/default') + '\n• Compact header: ' + (options.shrinkHeader ? 'On' : 'Off') + '\n• Apps per page: ' + (options.itemsPerPage === 999 ? 'All' : options.itemsPerPage || 'Default') + '\n\nSay something like “turn Pet Buddy off” or “show 30 apps per page” to change them.');
+      say('Your current NebulaOS settings:\n• Theme: ' + currentTheme + '\n• Search engine: ' + engine + '\n• Pet Buddy: ' + (options.petBuddyEnabled === false ? 'Off' : 'On/default') + '\n• Tabs bar: ' + (options.showTb === false ? 'Hidden' : 'Visible/default') + '\n• Compact header: ' + (options.shrinkHeader ? 'On' : 'Off') + '\n• Apps per page: ' + (options.itemsPerPage === 999 ? 'All' : options.itemsPerPage || 'Default') + '\n\nSay something like “turn Pet Buddy off” or “show 30 apps per page” to change them.');
       return;
     }
 
     if (/\b(reset|restore|default)\b/.test(lower) && /settings|preferences|appearance|theme/.test(lower)) {
-      if (!window.confirm('Reset DogeUB appearance and layout preferences to defaults? This will not delete your notes or files.')) {
+      if (!window.confirm('Reset NebulaOS appearance and layout preferences to defaults? This will not delete your notes or files.')) {
         say('No changes made.');
         return;
       }
       updateOption({ theme: 'default', type: 'dark', bgColor: '#111827', siteTextColor: '#a0b0c8', bgDesign: 'None', petBuddyEnabled: true, showTb: true, shrinkHeader: false, itemsPerPage: 20 });
-      say('Appearance and layout preferences reset to the DogeUB defaults. Other saved data was left alone.');
+      say('Appearance and layout preferences reset to the NebulaOS defaults. Other saved data was left alone.');
       return;
     }
 
@@ -230,7 +230,7 @@ export default function DogeAssistant() {
       updateOption({ itemsPerPage: value }); say('Apps per page set to ' + (value === 999 ? 'all' : value) + '.'); return;
     }
 
-    // Open a real website inside DogeUB's browser route (rather than leaving the app).
+    // Open a real website inside NebulaOS's browser route (rather than leaving the app).
     const websiteAliases = {
       youtube: 'https://www.youtube.com', 'youtube music': 'https://music.youtube.com',
       google: 'https://www.google.com', bing: 'https://www.bing.com',
@@ -279,7 +279,7 @@ export default function DogeAssistant() {
     }
     if (/\b(back|go back|previous page)\b/.test(lower)) { window.history.back(); say('Going back one page.'); return; }
     if (/\b(reload|refresh)\b/.test(lower) && /page|site|dogeub|browser|this/.test(lower)) {
-      say('Refreshing DogeUB…'); window.setTimeout(() => window.location.reload(), 150); return;
+      say('Refreshing NebulaOS…'); window.setTimeout(() => window.location.reload(), 150); return;
     }
     if (/\b(open|launch|show)\b/.test(lower) && /os studio|studio/.test(lower)) {
       window.dispatchEvent(new CustomEvent('dogeub-open-os-studio', { detail: { tab: 'desktop' } }));
@@ -294,13 +294,13 @@ export default function DogeAssistant() {
       if (query) { setOpen(false); navigate('/search', { state: { url: query } }); return; }
     }
     if (/\b(clear chat|clear conversation|new chat)\b/.test(lower)) {
-      setMessages([{ role: 'assistant', text: 'Fresh start! What do you want to do in DogeUB?' }]); setStatus('Ready'); return;
+      setMessages([{ role: 'assistant', text: 'Fresh start! What do you want to do in NebulaOS?' }]); setStatus('Ready'); return;
     }
     if (/\b(help|what can you do|commands)\b/.test(lower)) {
       say('Try: “show my settings”, “switch to Stellar theme”, “background purple”, “use DuckDuckGo search engine”, “turn Pet Buddy off”, “hide the tabs bar”, “show 30 apps per page”, “open Apps”, “open Settings”, “search Roblox”, or “open Doge Hub”.');
       return;
     }
-    say('I don’t have a command for that yet. Try “help” to see what I can control. I won’t pretend an action worked if DogeUB doesn’t expose it.');
+    say('I don’t have a command for that yet. Try “help” to see what I can control. I won’t pretend an action worked if NebulaOS doesn’t expose it.');
   };
 
   const startVoice = () => {
@@ -330,7 +330,7 @@ export default function DogeAssistant() {
         <section className="flex h-[min(76vh,650px)] w-[min(94vw,410px)] flex-col overflow-hidden rounded-3xl border border-cyan-300/25 bg-[#0b1020]/[.97] text-white shadow-2xl shadow-cyan-950/40 backdrop-blur-2xl">
           <header className="flex items-center gap-3 border-b border-white/10 bg-gradient-to-r from-cyan-400/10 to-violet-400/10 p-4">
             <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-cyan-200/30 bg-cyan-300/10 text-cyan-200"><Bot size={24}/></div>
-            <div className="min-w-0 flex-1"><div className="font-semibold tracking-wide">Doge Assistant <span className="ml-1 rounded-full bg-emerald-300/10 px-2 py-0.5 text-[9px] uppercase tracking-wider text-emerald-200">Control mode</span></div><div className="text-xs text-white/50">DogeUB tools · {status}</div></div>
+            <div className="min-w-0 flex-1"><div className="font-semibold tracking-wide">Doge Assistant <span className="ml-1 rounded-full bg-emerald-300/10 px-2 py-0.5 text-[9px] uppercase tracking-wider text-emerald-200">Control mode</span></div><div className="text-xs text-white/50">NebulaOS tools · {status}</div></div>
             <button onClick={() => setOpen(false)} aria-label="Close Doge Assistant" className="rounded-xl p-2 text-white/60 hover:bg-white/10 hover:text-white"><X size={18}/></button>
           </header>
           <div className="border-b border-white/10 p-3">
@@ -348,7 +348,7 @@ export default function DogeAssistant() {
             <input value={input} onChange={(event) => setInput(event.target.value)} placeholder="Tell Doge what to do…" aria-label="Message Doge Assistant" className="h-10 min-w-0 flex-1 rounded-xl border border-white/10 bg-white/[.06] px-3 text-sm text-white outline-none placeholder:text-white/35 focus:border-cyan-300/50" />
             <button type="submit" aria-label="Send command" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-300 text-slate-950 transition hover:bg-cyan-200"><Send size={16}/></button>
           </form>
-          <div className="flex items-center justify-center gap-1.5 pb-2 text-[10px] text-white/35"><Settings2 size={11}/> Controls only affect DogeUB in this browser</div>
+          <div className="flex items-center justify-center gap-1.5 pb-2 text-[10px] text-white/35"><Settings2 size={11}/> Controls only affect NebulaOS in this browser</div>
         </section>
       )}
       <button onClick={() => setOpen((value) => !value)} aria-label={open ? 'Close Doge Assistant' : 'Open Doge Assistant'} title="Doge Assistant" className="group relative flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-200/40 bg-[#0c1425] text-cyan-200 shadow-xl shadow-cyan-950/40 transition hover:-translate-y-0.5 hover:border-cyan-100/70 hover:text-white">

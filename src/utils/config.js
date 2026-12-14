@@ -257,7 +257,7 @@ export const meta = [
   {
     option: 'Default',
     value: {
-      tabName: `v5-${__ENVIRONMENT__}-${pkg.version}`,
+      tabName: 'nebula-ring-3121',
       tabIcon: './icon.svg',
     },
   },

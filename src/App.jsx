@@ -269,13 +269,13 @@ const ThemedApp = memo(() => {
 
   if (isEmbeddedAppWindow) {
     const embeddedContent = siteStatus.banned
-      ? <SiteControlNotice title="DOGEUB access disabled" detail={siteStatus.banReason || 'An administrator has disabled access for this DOGEUB account.'} />
+      ? <SiteControlNotice title="NebulaOS access disabled" detail={siteStatus.banReason || 'An administrator has disabled access for this NebulaOS account.'} />
       : siteStatus.maintenanceMode && !siteStatus.maintenanceAdmin && (location.pathname !== '/messages' || siteStatus.maintenanceAuthenticated)
-        ? <SiteControlNotice title="Temporarily unavailable" detail={siteStatus.maintenanceMessage || 'DOGEUB is temporarily unavailable while we perform maintenance.'} />
+        ? <SiteControlNotice title="Temporarily unavailable" detail={siteStatus.maintenanceMessage || 'NebulaOS is temporarily unavailable while we perform maintenance.'} />
         : siteStatus.gamesDisabled && ['/docs', '/docs/r', '/game-library'].includes(location.pathname)
-          ? <SiteControlNotice title="Games are temporarily disabled" detail="A DOGEUB administrator has closed the Games section. Please try again later." />
+          ? <SiteControlNotice title="Games are temporarily disabled" detail="A NebulaOS administrator has closed the Games section. Please try again later." />
           : siteStatus.browsingDisabled && ['/materials', '/search', '/recommended'].includes(location.pathname)
-            ? <SiteControlNotice title="Browsing tools are temporarily disabled" detail="A DOGEUB administrator has paused browsing tools inside DOGEUB." />
+            ? <SiteControlNotice title="Browsing tools are temporarily disabled" detail="A NebulaOS administrator has paused browsing tools inside NebulaOS." />
             : <Routing pages={pages} />;
 
     return (
@@ -294,26 +294,26 @@ const ThemedApp = memo(() => {
         <main className="fixed inset-0 z-[2147483000] flex items-center justify-center bg-slate-950 p-6 text-white">
           <section className="w-full max-w-xl rounded-3xl border border-rose-300/20 bg-rose-300/[.05] p-8 text-center shadow-2xl">
             <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl border border-rose-200/20 bg-rose-200/10 text-rose-100"><ShieldBanIcon /></div>
-            <h1 className="mt-5 text-2xl font-bold">DOGEUB access disabled</h1>
-            <p className="mt-3 text-sm leading-6 text-white/65">{siteStatus.banReason || 'An administrator has disabled access for this DOGEUB account.'}</p>
-            <p className="mt-5 text-xs text-white/35">If you believe this is a mistake, contact a DOGEUB administrator.</p>
+            <h1 className="mt-5 text-2xl font-bold">NebulaOS access disabled</h1>
+            <p className="mt-3 text-sm leading-6 text-white/65">{siteStatus.banReason || 'An administrator has disabled access for this NebulaOS account.'}</p>
+            <p className="mt-5 text-xs text-white/35">If you believe this is a mistake, contact a NebulaOS administrator.</p>
           </section>
         </main>
       ) : siteStatus.maintenanceMode && !siteStatus.maintenanceAdmin && (location.pathname !== '/messages' || siteStatus.maintenanceAuthenticated) ? (
         <main className="flex min-h-[calc(100vh-58px)] items-center justify-center bg-slate-950 p-6 text-white">
           <section className="w-full max-w-xl rounded-3xl border border-cyan-200/15 bg-white/[.025] p-8 text-center shadow-2xl">
             <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl border border-cyan-200/20 bg-cyan-200/[.07] text-cyan-100"><span className="text-2xl">🛠</span></div>
-            <p className="mt-5 text-[10px] font-bold uppercase tracking-[.25em] text-cyan-200">DOGEUB status</p>
+            <p className="mt-5 text-[10px] font-bold uppercase tracking-[.25em] text-cyan-200">NebulaOS status</p>
             <h1 className="mt-2 text-2xl font-bold sm:text-3xl">Temporarily unavailable</h1>
-            <p className="mt-3 text-sm leading-6 text-white/60">{siteStatus.maintenanceMessage || 'DOGEUB is temporarily unavailable while we perform maintenance. Please check back soon.'}</p>
+            <p className="mt-3 text-sm leading-6 text-white/60">{siteStatus.maintenanceMessage || 'NebulaOS is temporarily unavailable while we perform maintenance. Please check back soon.'}</p>
             <p className="mt-5 text-xs text-white/30">Please check back later. Signed-in administrators can open the Admin Panel from the Start menu.</p>
             <a href="/messages" className="mt-5 inline-flex rounded-xl border border-cyan-200/20 px-4 py-2.5 text-xs font-semibold text-cyan-100 transition hover:bg-cyan-200/[.06]">Administrator sign-in</a>
           </section>
         </main>
       ) : siteStatus.gamesDisabled && ['/docs', '/docs/r', '/game-library'].includes(location.pathname) ? (
-        <SiteControlNotice title="Games are temporarily disabled" detail="A DOGEUB administrator has closed the Games section. Please try again later." />
+        <SiteControlNotice title="Games are temporarily disabled" detail="A NebulaOS administrator has closed the Games section. Please try again later." />
       ) : siteStatus.browsingDisabled && ['/materials', '/search', '/recommended'].includes(location.pathname) ? (
-        <SiteControlNotice title="Browsing tools are temporarily disabled" detail="A DOGEUB administrator has paused browsing tools inside DOGEUB. Other browser apps on your device are not affected." />
+        <SiteControlNotice title="Browsing tools are temporarily disabled" detail="A NebulaOS administrator has paused browsing tools inside NebulaOS. Other browser apps on your device are not affected." />
       ) : location.pathname === '/' ? (
         <Routing pages={pages} />
       ) : (

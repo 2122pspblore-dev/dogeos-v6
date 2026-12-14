@@ -11,15 +11,15 @@ function launchAppWindow(path, state, title) {
 }
 
 const apps = [
-  { name: 'Home', description: 'DogeUB homepage', icon: Home, path: '/' },
+  { name: 'Home', description: 'NebulaOS homepage', icon: Home, path: '/' },
   { name: 'Browser', description: 'Browse the web', icon: Globe, path: '/search' },
   { name: 'YouTube', description: 'Open YouTube', icon: Youtube, url: 'https://www.youtube.com' },
-  { name: 'Doge AI', description: 'Your personal AI assistant for DOGEUB', icon: Sparkles, assistant: true },
+  { name: 'Doge AI', description: 'Your personal AI assistant for NebulaOS', icon: Sparkles, assistant: true },
   { name: 'Apps', description: 'Explore apps and tools', icon: Grid3X3, path: '/materials' },
-  { name: 'DOGEUB Office', description: 'Open Writer, Sheets, Slides, and recent files', icon: Grid3X3, path: '/office', startOnly: true },
-  { name: 'DOGEUB Writer', description: 'Word documents', icon: FileText, path: '/office/word' },
-  { name: 'DOGEUB Sheets', description: 'Spreadsheets and formulas', icon: Table2, path: '/office/sheet' },
-  { name: 'DOGEUB Slides', description: 'Presentations', icon: Presentation, path: '/office/slides' },
+  { name: 'NebulaOS Office', description: 'Open Writer, Sheets, Slides, and recent files', icon: Grid3X3, path: '/office', startOnly: true },
+  { name: 'NebulaOS Writer', description: 'Word documents', icon: FileText, path: '/office/word' },
+  { name: 'NebulaOS Sheets', description: 'Spreadsheets and formulas', icon: Table2, path: '/office/sheet' },
+  { name: 'NebulaOS Slides', description: 'Presentations', icon: Presentation, path: '/office/slides' },
   { name: 'Docs & Resources', description: 'Games and resources', icon: BookOpen, path: '/docs' },
   { name: 'Recommended', description: 'Discover recommended sites and tools', icon: Compass, path: '/recommended' },
   { name: 'Game Library', description: 'Browse the game library', icon: Gamepad2, path: '/game-library' },
@@ -32,8 +32,8 @@ const apps = [
   { name: 'Doge Messages', description: 'Global chat and private messages', icon: MessagesSquare, path: '/messages' },
   { name: 'Remote Desktop', description: 'Screen sharing and device connection setup', icon: Monitor, path: '/remote-desktop' },
   { name: 'Collaboration Center', description: 'Project workspaces, notes, and team links', icon: UsersRound, path: '/collaboration-center' },
-  { name: 'Doge Shortcuts', description: 'Browse all DogeUB keyboard shortcuts', icon: Keyboard, path: '/shortcuts' },
-  { name: 'Settings', description: 'Customize DogeUB', icon: Settings, path: '/settings' },
+  { name: 'Doge Shortcuts', description: 'Browse all NebulaOS keyboard shortcuts', icon: Keyboard, path: '/shortcuts' },
+  { name: 'Settings', description: 'Customize NebulaOS', icon: Settings, path: '/settings' },
   { name: 'Emoji & Widgets', description: 'Emoji picker and personal widgets', icon: Smile, widgets: true },
   { name: 'Notification Center', description: 'View and manage notifications', icon: Bell, notificationCenter: true },
   { name: 'HoloSpace', description: 'Switch between Main, School, Games, and Projects', icon: Layers, workspace: true },
@@ -41,7 +41,7 @@ const apps = [
   { name: 'Quick Launcher', description: 'Search apps with Ctrl + Shift + P', icon: Command, launcher: true },
   { name: 'Doge Hub', description: 'Control center, files, widgets, notes and themes', icon: AppWindow, hub: true },
   { name: 'Doge Nexus', description: 'Workspaces, modes, themes, terminal, and diagnostics', icon: Sparkles, studio: true },
-  { name: 'Startup / Shutdown', description: 'Preview the DOGEUB OS power animations', icon: Power, studio: true, tab: 'power' },
+  { name: 'Startup / Shutdown', description: 'Preview the NebulaOS OS power animations', icon: Power, studio: true, tab: 'power' },
 ];
 
 function readAppLayout() {
@@ -412,7 +412,7 @@ export default function Taskbar() {
         <section role="dialog" aria-label="Start menu" className="fixed bottom-[4.6rem] left-1/2 z-[10999] flex max-h-[82vh] w-[min(94vw,760px)] -translate-x-1/2 flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#172033]/[.97] p-4 text-white shadow-2xl backdrop-blur-2xl">
           <div className="mb-3 flex items-center justify-between">
             <div className="flex items-center gap-2 text-sm font-semibold"><Grid3X3 size={17} /> Start</div>
-            <span className="text-xs text-white/45">DOGEUB</span>
+            <span className="text-xs text-white/45">NebulaOS</span>
           </div>
           <form onSubmit={submitStartSearch} className="flex items-center gap-2 rounded-xl border border-sky-300/30 bg-black/25 px-3 py-3 focus-within:border-sky-300/70">
             <Search size={18} className="shrink-0 text-sky-300" />
@@ -452,7 +452,7 @@ export default function Taskbar() {
                   const term = query.trim().toLowerCase();
                   const appMatches = apps.filter((app) => (app.name + ' ' + app.description).toLowerCase().includes(term)).slice(0, 10);
                   const settings = [
-                    { name: 'All settings', description: 'Open DOGEUB settings', keywords: 'settings customize preferences', path: '/settings' },
+                    { name: 'All settings', description: 'Open NebulaOS settings', keywords: 'settings customize preferences', path: '/settings' },
                     { name: 'Privacy', description: 'Cloaking and privacy options', keywords: 'privacy title cloak about blank', path: '/settings' },
                     { name: 'Customize', description: 'Themes, colors, and interface', keywords: 'customize theme color appearance ui interface scale', path: '/settings' },
                     { name: 'Browsing', description: 'Browser and search preferences', keywords: 'browsing tabs search engine browser', path: '/settings' },
@@ -476,11 +476,11 @@ export default function Taskbar() {
           </div>
 
           <div className="mt-3 flex items-center justify-between gap-2 border-t border-white/10 pt-3 text-xs text-white/65">
-            <button onClick={() => { if (!osUsername) window.dispatchEvent(new Event('dogeub-lock')); }} className="flex min-w-0 items-center gap-2 rounded-lg pr-2 text-left hover:text-white" title={osUsername ? 'DOGEUB OS identity' : 'Set up your DOGEUB OS username'}><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sky-500/30 font-bold">{(osUsername || 'D')[0]?.toUpperCase()}</span><span className="max-w-32 truncate">{osUsername ? '@' + osUsername : 'Set up username'}</span></button>
+            <button onClick={() => { if (!osUsername) window.dispatchEvent(new Event('dogeub-lock')); }} className="flex min-w-0 items-center gap-2 rounded-lg pr-2 text-left hover:text-white" title={osUsername ? 'NebulaOS OS identity' : 'Set up your NebulaOS OS username'}><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sky-500/30 font-bold">{(osUsername || 'D')[0]?.toUpperCase()}</span><span className="max-w-32 truncate">{osUsername ? '@' + osUsername : 'Set up username'}</span></button>
             <div className="flex shrink-0 items-center gap-1">
               <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-white/10"><input type="file" accept="image/*" className="hidden" onChange={handleBackgroundUpload} />Wallpaper</label>
               {startBackground && <button onClick={clearStartBackground} title="Remove wallpaper" className="rounded-lg p-2 text-white/50 hover:bg-white/10 hover:text-white"><X size={15} /></button>}
-              <button title="Lock DOGEUB" aria-label="Lock DOGEUB" onClick={() => { setStartOpen(false); window.dispatchEvent(new Event('dogeub-lock')); }} className="rounded-lg p-2 hover:bg-sky-500/20 hover:text-sky-200"><LockKeyhole size={16} /></button>
+              <button title="Lock NebulaOS" aria-label="Lock NebulaOS" onClick={() => { setStartOpen(false); window.dispatchEvent(new Event('dogeub-lock')); }} className="rounded-lg p-2 hover:bg-sky-500/20 hover:text-sky-200"><LockKeyhole size={16} /></button>
               <button title="Power options" aria-label="Power options" onClick={() => { setStartOpen(false); setPowerConfirm(true); }} className="rounded-lg p-2 hover:bg-red-500/25"><Power size={16} /></button>
             </div>
           </div>
@@ -490,7 +490,7 @@ export default function Taskbar() {
 
       {powerConfirm && (
         <div role="dialog" aria-modal="true" aria-labelledby="power-confirm-title" className="fixed bottom-[4.6rem] left-1/2 z-[11002] w-[min(92vw,340px)] -translate-x-1/2 rounded-2xl border border-white/15 bg-[#172033]/[.98] p-5 text-white shadow-2xl backdrop-blur-2xl">
-          <div className="mb-3 flex items-center gap-3"><span className="rounded-xl bg-red-500/20 p-2 text-red-300"><Power size={20} /></span><div><h2 id="power-confirm-title" className="text-sm font-semibold">Close DogeUB?</h2><p className="mt-1 text-xs text-white/60">DogeUB will shut down and lock. Your password will be required to unlock it again.</p></div></div>
+          <div className="mb-3 flex items-center gap-3"><span className="rounded-xl bg-red-500/20 p-2 text-red-300"><Power size={20} /></span><div><h2 id="power-confirm-title" className="text-sm font-semibold">Close NebulaOS?</h2><p className="mt-1 text-xs text-white/60">NebulaOS will shut down and lock. Your password will be required to unlock it again.</p></div></div>
           <div className="flex justify-end gap-2"><button onClick={() => setPowerConfirm(false)} className="rounded-lg px-3 py-2 text-xs hover:bg-white/10">Cancel</button><button onClick={() => { setPowerConfirm(false); window.dispatchEvent(new CustomEvent('dogeub-open-nexus', { detail: { tab: 'power', preview: 'shutdown' } })); }} className="rounded-lg bg-red-600 px-3 py-2 text-xs font-semibold hover:bg-red-500">Shut down & lock</button></div>
           
         </div>
@@ -549,9 +549,9 @@ export default function Taskbar() {
       {isShutdown && (
         <div className="fixed inset-0 z-[12000] flex flex-col items-center justify-center bg-[#080d18] px-6 text-center text-white">
           <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-sky-500/15 text-sky-300"><Power size={30} /></div>
-          <h1 className="text-2xl font-semibold">DogeUB is shut down</h1>
-          <p className="mt-2 max-w-sm text-sm text-white/60">DogeUB is off. Sign in with your password first, then turn DogeUB back on.</p>
-          <button onClick={() => setIsShutdown(false)} className="mt-6 rounded-xl bg-sky-500 px-5 py-3 text-sm font-semibold text-white hover:bg-sky-400">Turn DogeUB back on</button>
+          <h1 className="text-2xl font-semibold">NebulaOS is shut down</h1>
+          <p className="mt-2 max-w-sm text-sm text-white/60">NebulaOS is off. Sign in with your password first, then turn NebulaOS back on.</p>
+          <button onClick={() => setIsShutdown(false)} className="mt-6 rounded-xl bg-sky-500 px-5 py-3 text-sm font-semibold text-white hover:bg-sky-400">Turn NebulaOS back on</button>
         </div>
       )}
 

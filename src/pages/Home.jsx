@@ -43,7 +43,7 @@ const Home = memo(() => {
         <section className="mt-5 sm:mt-8" aria-labelledby="home-tools-title">
           <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-cyan-300">DOGEUB Studio</p>
+              <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-cyan-300">NEBULAOS STUDIO</p>
               <h1 id="home-tools-title" className="mt-1 text-xl font-semibold tracking-tight text-white sm:text-2xl">A little of everything, in one place.</h1>
               <p className="mt-1 text-sm text-slate-400">Pick up where you left off or open something new.</p>
             </div>

@@ -30,7 +30,7 @@ const Logo = memo(({ options, action, width, height }) => {
       className={className}
       id="btn-logo"
       draggable="false"
-      alt="DOGEUB OS"
+      alt="NebulaOS"
       onClick={action}
       style={style}
     />

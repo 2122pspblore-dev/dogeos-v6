@@ -6,6 +6,7 @@ import {
   Trash2, Users, X, LoaderCircle, LockKeyhole, UserRound, BellRing, Megaphone
 } from "lucide-react";
 import { formatSize, listFiles } from "../utils/fileStore";
+import { apiRequest } from "../utils/localMessages";
 
 const MAX_ATTACHMENT_BYTES = 4 * 1024 * 1024;
 const MAX_AVATAR_BYTES = 512 * 1024;
@@ -22,20 +23,6 @@ function saveOSUsername(username) {
   window.dispatchEvent(new CustomEvent("dogeub-identity-change", { detail: { username: value } }));
 }
 
-async function apiRequest(path, options = {}) {
-  const response = await fetch(path, {
-    credentials: "same-origin",
-    ...options,
-    headers: {
-      ...(options.body && typeof options.body === "string" ? { "Content-Type": "application/json" } : {}),
-      ...(options.headers || {})
-    }
-  });
-  let data = {};
-  try { data = await response.json(); } catch {}
-  if (!response.ok) throw new Error(data.error || "The Messages service could not complete that request.");
-  return data;
-}
 
 const readAsDataUrl = (blob) => new Promise((resolve, reject) => {
   const reader = new FileReader();
@@ -818,10 +805,10 @@ export default function Messages() {
 
   const activeTitle = activeChannel === "global" ? "Global chat" : activeChannel === "group" ? selectedGroup?.name || "Group chat" : selectedPeer?.username || "Direct message";
   const activeSubtitle = activeChannel === "global"
-    ? "Everyone signed in can see messages here."
+    ? "Profiles using this browser's local Messages store can see messages here."
     : activeChannel === "group"
       ? "Saved group chat · " + (selectedGroup?.memberCount || 0) + " members"
-      : "Private between you and " + (selectedPeer?.username || "this user") + ".";
+      : "Local DM between this browser's profiles: " + (selectedPeer?.username || "this user") + ".";
   const previewAvatar = avatarDraft ? avatarDraft : clearAvatar ? null : session?.avatarUrl;
   if (sessionLoading) {
     return <main className="min-h-screen px-4 pb-28 pt-16 text-white"><div className="mx-auto flex max-w-md items-center justify-center gap-3 rounded-3xl border border-white/10 bg-slate-950/70 p-10"><Spinner /><span className="text-sm text-white/60">Connecting to DOGEUB Messages…</span></div></main>;
@@ -839,24 +826,24 @@ export default function Messages() {
                 <div className="mb-8 flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-100/20 bg-cyan-100/[.08] text-cyan-100 shadow-[0_0_40px_rgba(34,211,238,.12)]"><MessagesSquare size={28} /></div>
                 <p className="text-xs font-semibold tracking-[.25em] text-cyan-100/70">DOGEUB · COMMUNICATIONS</p>
                 <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">Say it here.</h1>
-                <p className="mt-4 max-w-lg text-sm leading-7 text-white/55">A place for DOGEUB users to talk in the global room or start a private conversation. Make a profile, share files from DogeFiler, and find people by username.</p>
+                <p className="mt-4 max-w-lg text-sm leading-7 text-white/55">A browser-local chat space for NebulaOS. Messages, profiles, groups, and supported DogeFiler attachments stay in this browser.</p>
                 <div className="mt-8 space-y-3">
-                  <div className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[.03] p-4"><Users size={19} className="mt-0.5 shrink-0 text-cyan-100" /><div><p className="text-sm font-semibold">Global + private chat</p><p className="mt-1 text-xs leading-5 text-white/45">Global messages are visible to all signed-in users. Direct messages are restricted to their two participants.</p></div></div>
-                  <div className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[.03] p-4"><ShieldCheck size={19} className="mt-0.5 shrink-0 text-emerald-200" /><div><p className="text-sm font-semibold">Server-side profanity filter</p><p className="mt-1 text-xs leading-5 text-white/45">Messages are filtered before they're stored, with sign-in and posting rate limits.</p></div></div>
+                  <div className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[.03] p-4"><Users size={19} className="mt-0.5 shrink-0 text-cyan-100" /><div><p className="text-sm font-semibold">Global + private chat</p><p className="mt-1 text-xs leading-5 text-white/45">Global chat and DMs are available to profiles created in this same browser only.</p></div></div>
+                  <div className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[.03] p-4"><ShieldCheck size={19} className="mt-0.5 shrink-0 text-emerald-200" /><div><p className="text-sm font-semibold">Browser-local chat</p><p className="mt-1 text-xs leading-5 text-white/45">Messages are saved in this browser only. They do not sync to other devices or other people's browsers.</p></div></div>
                   <div className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[.03] p-4"><Paperclip size={19} className="mt-0.5 shrink-0 text-violet-200" /><div><p className="text-sm font-semibold">DogeFiler attachments</p><p className="mt-1 text-xs leading-5 text-white/45">Share supported files up to 4 MB. Attachments are downloaded rather than executed in the chat.</p></div></div>
                 </div>
-                <p className="mt-7 max-w-lg text-[11px] leading-5 text-white/30">Don't post passwords, personal contact details, or anything you wouldn't want other DOGEUB users to see in the global room.</p>
+                <p className="mt-7 max-w-lg text-[11px] leading-5 text-white/30">Local-only mode is not private cloud messaging. Anyone using this browser profile may be able to access its saved Messages data.</p>
               </div>
             </div>
 
             <div className="p-6 sm:p-10">
               <div className="rounded-2xl border border-cyan-100/15 bg-cyan-100/[.04] p-5">
                 <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-100/20 bg-cyan-100/[.08] text-cyan-100"><MessagesSquare size={22} /></div>
-                <h2 className="text-2xl font-bold">Your DOGEUB account</h2>
-                <p className="mt-2 text-sm leading-6 text-white/55">Messages automatically uses your DOGEUB OS username. No separate Messages password or sign-in screen.</p>
+                <h2 className="text-2xl font-bold">Your NebulaOS profile</h2>
+                <p className="mt-2 text-sm leading-6 text-white/55">Messages uses your OS username and saves its data only in this browser. No separate Messages password is required.</p>
                 {osUsername ? <p className="mt-4 rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-cyan-100">Signed in as @{osUsername}</p> : null}
                 {appError ? <div role="alert" className="mt-4 rounded-xl border border-rose-300/20 bg-rose-300/[.06] px-3 py-2.5 text-xs leading-5 text-rose-100/90"><p>{appError}</p><button type="button" onClick={() => window.location.reload()} className="mt-3 rounded-lg border border-rose-100/20 px-3 py-1.5 font-semibold text-rose-50 transition hover:bg-rose-100/10">Retry connection</button></div> : null}
-                <p className="mt-4 text-[11px] leading-5 text-white/35">Your DMs, groups, and profile use this DOGEUB username.</p>
+                <p className="mt-4 text-[11px] leading-5 text-white/35">Your DMs, groups, and profile use this browser-local username.</p>
               </div>
             </div>
           </div>
@@ -871,7 +858,7 @@ export default function Messages() {
         <header className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-slate-950/65 px-4 py-3 shadow-[0_12px_48px_rgba(0,0,0,.16)] backdrop-blur-2xl sm:px-5">
           <div className="flex min-w-0 items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-100/20 bg-cyan-100/[.08] text-cyan-100"><MessagesSquare size={21} /></div>
-            <div className="min-w-0"><h1 className="truncate text-lg font-bold tracking-tight">Doge Messages</h1><p className="text-[11px] text-white/35">Connected as @{session.username}</p></div>
+            <div className="min-w-0"><h1 className="truncate text-lg font-bold tracking-tight">Doge Messages</h1><p className="text-[11px] text-white/35">Local profile: @{session.username}</p></div>
           </div>
           <div className="flex items-center gap-2">
             <button type="button" onClick={enableDesktopNotifications} disabled={desktopNotifications === "unsupported"} title={desktopNotifications === "granted" ? "Desktop alerts are enabled when this tab is in the background" : desktopNotifications === "denied" ? "Notifications are blocked in browser site settings" : "Enable desktop message alerts"} aria-label="Enable desktop message notifications" className="flex h-10 items-center gap-2 rounded-xl border border-cyan-100/15 bg-cyan-100/[.05] px-3 text-[11px] font-semibold text-cyan-50/80 transition hover:bg-cyan-100/10 disabled:cursor-not-allowed disabled:opacity-40"><BellRing size={15} />{desktopNotifications === "granted" ? "Alerts on" : desktopNotifications === "denied" ? "Alerts blocked" : desktopNotifications === "unsupported" ? "No alerts" : "Enable alerts"}</button>
@@ -888,7 +875,7 @@ export default function Messages() {
             <div className="p-3">
               <button type="button" onClick={() => { setActiveChannel("global"); setSelectedPeer(null); setSelectedGroup(null); setPendingAttachment(null); setReplyTo(null); setSearchMode(false); setShowPinnedOnly(false); setMessages([]); shouldAutoScroll.current = true; }} className={"flex w-full items-center gap-3 rounded-xl border px-3 py-3 text-left transition " + (activeChannel === "global" ? "border-cyan-100/20 bg-cyan-100/[.08]" : "border-transparent hover:bg-white/[.04]")}>
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-100/10 text-cyan-100"><Users size={19} /></span>
-                <span className="min-w-0 flex-1"><span className="block text-sm font-semibold">Global chat</span><span className="mt-1 block text-[11px] text-white/35">Everyone on DOGEUB</span></span>
+                <span className="min-w-0 flex-1"><span className="block text-sm font-semibold">Global chat</span><span className="mt-1 block text-[11px] text-white/35">This browser's local profiles</span></span>
                 {unread.global > 0 && <span className="rounded-full bg-cyan-100 px-2 py-0.5 text-[10px] font-bold text-slate-950">{unread.global > 99 ? "99+" : unread.global}</span>}
                 <span className="h-2 w-2 rounded-full bg-emerald-300 shadow-[0_0_10px_rgba(110,231,183,.5)]" />
               </button>
@@ -932,7 +919,7 @@ export default function Messages() {
             </div>
 
             <div className="border-t border-white/10 p-3">
-              <div className="flex items-start gap-2 rounded-xl border border-white/[.06] bg-white/[.025] p-3"><ShieldCheck size={15} className="mt-0.5 shrink-0 text-emerald-200/70" /><p className="text-[10px] leading-4 text-white/35">Profanity is filtered server-side. Keep personal details out of the global room.</p></div>
+              <div className="flex items-start gap-2 rounded-xl border border-white/[.06] bg-white/[.025] p-3"><ShieldCheck size={15} className="mt-0.5 shrink-0 text-emerald-200/70" /><p className="text-[10px] leading-4 text-white/35">Messages are stored in this browser only. Do not use this as a secure or private messaging service.</p></div>
             </div>
           </aside>
 

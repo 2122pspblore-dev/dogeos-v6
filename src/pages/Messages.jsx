@@ -855,7 +855,7 @@ export default function Messages() {
                 <h2 className="text-2xl font-bold">Your DOGEUB account</h2>
                 <p className="mt-2 text-sm leading-6 text-white/55">Messages automatically uses your DOGEUB OS username. No separate Messages password or sign-in screen.</p>
                 {osUsername ? <p className="mt-4 rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-cyan-100">Signed in as @{osUsername}</p> : null}
-                {appError ? <p role="alert" className="mt-4 rounded-xl border border-rose-300/20 bg-rose-300/[.06] px-3 py-2.5 text-xs leading-5 text-rose-100/90">{appError}</p> : null}
+                {appError ? <div role="alert" className="mt-4 rounded-xl border border-rose-300/20 bg-rose-300/[.06] px-3 py-2.5 text-xs leading-5 text-rose-100/90"><p>{appError}</p><button type="button" onClick={() => window.location.reload()} className="mt-3 rounded-lg border border-rose-100/20 px-3 py-1.5 font-semibold text-rose-50 transition hover:bg-rose-100/10">Retry connection</button></div> : null}
                 <p className="mt-4 text-[11px] leading-5 text-white/35">Your DMs, groups, and profile use this DOGEUB username.</p>
               </div>
             </div>
@@ -881,7 +881,7 @@ export default function Messages() {
           </div>
         </header>
 
-        {(appError || notice) && <div className={"mb-3 flex items-start gap-2 rounded-xl border px-3 py-2.5 text-xs leading-5 " + (appError ? "border-rose-300/20 bg-rose-300/[.05] text-rose-100/90" : "border-emerald-200/15 bg-emerald-200/[.04] text-emerald-100/80")}>{appError ? <AlertTriangle size={15} className="mt-0.5 shrink-0" /> : <Check size={15} className="mt-0.5 shrink-0" />}<span className="flex-1">{appError || notice}</span><button aria-label="Dismiss notification" onClick={() => { setAppError(""); setNotice(""); }} className="text-white/40 hover:text-white"><X size={14} /></button></div>}
+        {(appError || notice) && <div className={"mb-3 flex items-start gap-2 rounded-xl border px-3 py-2.5 text-xs leading-5 " + (appError ? "border-rose-300/20 bg-rose-300/[.05] text-rose-100/90" : "border-emerald-200/15 bg-emerald-200/[.04] text-emerald-100/80")}>{appError ? <AlertTriangle size={15} className="mt-0.5 shrink-0" /> : <Check size={15} className="mt-0.5 shrink-0" />}<span className="flex-1">{appError || notice}</span>{appError && <button type="button" onClick={() => { setAppError(""); loadMessages(); loadConversations(); loadGroups(); loadNotifications(); loadUnread(); }} className="shrink-0 rounded-lg border border-rose-100/20 px-2.5 py-1 font-semibold text-rose-50 hover:bg-rose-100/10">Retry</button>}<button aria-label="Dismiss notification" onClick={() => { setAppError(""); setNotice(""); }} className="text-white/40 hover:text-white"><X size={14} /></button></div>}
 
         <div className="grid min-h-[min(730px,calc(100vh-10rem))] overflow-hidden rounded-2xl border border-white/10 bg-slate-950/55 shadow-[0_25px_100px_rgba(0,0,0,.25)] backdrop-blur-2xl lg:grid-cols-[280px_minmax(0,1fr)]">
           <aside className="flex min-h-0 flex-col border-b border-white/10 bg-black/10 lg:border-b-0 lg:border-r">

@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { getCachedSpecs, getDeviceSpecs, specsToText } from '../utils/deviceSpecs';
 import {
   AppWindow, BatteryFull, FileText, Table2, Presentation, Globe, Home, Search, Settings, BatteryCharging,
-  Wifi, WifiOff, Music2, X, Youtube, BookOpen, Grid3X3, Power, ChevronUp, Cpu, LockKeyhole, Sparkles, Smile, FolderOpen, Keyboard, Zap, Command, MessagesSquare, ShieldCheck, Monitor, UsersRound, Compass, Gamepad2, GraduationCap, Wrench, Bell, Layers
+  Wifi, WifiOff, Music2, X, Youtube, BookOpen, Grid3X3, Power, ChevronUp, Cpu, LockKeyhole, Sparkles, Smile, FolderOpen, Keyboard, Zap, Command, MessagesSquare, Monitor, UsersRound, Compass, Gamepad2, GraduationCap, Wrench, Bell, Layers
 } from 'lucide-react';
 
 function launchAppWindow(path, state, title) {
@@ -37,7 +37,6 @@ const apps = [
   { name: 'Emoji & Widgets', description: 'Emoji picker and personal widgets', icon: Smile, widgets: true },
   { name: 'Notification Center', description: 'View and manage notifications', icon: Bell, notificationCenter: true },
   { name: 'HoloSpace', description: 'Switch between Main, School, Games, and Projects', icon: Layers, workspace: true },
-  { name: 'Admin Panel', description: 'Administrator control center', icon: ShieldCheck, adminPanel: true },
   { name: 'Quick Launcher', description: 'Search apps with Ctrl + Shift + P', icon: Command, launcher: true },
   { name: 'Doge Hub', description: 'Control center, files, widgets, notes and themes', icon: AppWindow, hub: true },
   { name: 'Doge Nexus', description: 'Workspaces, modes, themes, terminal, and diagnostics', icon: Sparkles, studio: true },
@@ -325,12 +324,6 @@ export default function Taskbar() {
     }
     if (app.launcher) {
       window.dispatchEvent(new Event('dogeub-open-quick-launcher'));
-      setStartOpen(false);
-      setSearchOpen(false);
-      return;
-    }
-    if (app.adminPanel) {
-      window.dispatchEvent(new Event('dogeub-open-admin-panel'));
       setStartOpen(false);
       setSearchOpen(false);
       return;

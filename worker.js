@@ -13,7 +13,7 @@ function allowDogeAiRequest(ip, now = Date.now()) {
   if (!current || current.resetAt <= now) {
     DOGE_AI_RATE_LIMIT.set(key, { count: 1, resetAt: now + 60_000 });
   } else {
-    if (current.count >= 12) return false;
+    if (current.count >= 10) return false;
     current.count += 1;
   }
   if (DOGE_AI_RATE_LIMIT.size > 800) {
@@ -36,7 +36,20 @@ async function handleDogeAi(request, env) {
     return Response.json({ error: "Doge AI is not configured yet. Enable the Workers AI binding named AI for this deployment." }, { status: 503 });
   }
 
-  if (!allowDogeAiRequest(request.headers.get("cf-connecting-ip"))) {
+  const clientIp = request.headers.get("cf-connecting-ip") || "unknown";
+  let withinRateLimit = false;
+  try {
+    if (env.DOGE_AI_LIMITER?.limit) {
+      const rateLimitResult = await env.DOGE_AI_LIMITER.limit({ key: clientIp });
+      withinRateLimit = rateLimitResult.success === true;
+    } else {
+      withinRateLimit = allowDogeAiRequest(clientIp);
+    }
+  } catch {
+    // Keep a local emergency limit if the platform limiter is temporarily unavailable.
+    withinRateLimit = allowDogeAiRequest(clientIp);
+  }
+  if (!withinRateLimit) {
     return Response.json({ error: "Doge AI is receiving messages too quickly. Wait a minute and try again." }, { status: 429 });
   }
 
@@ -147,6 +160,13 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === "/api/doge-ai") return handleDogeAi(request, env);
+    if (url.pathname === "/api/public/announcement") {
+      // Announcements are optional until the persistent admin-announcement store is configured.
+      return Response.json(
+        { enabled: false, message: "", updatedAt: null },
+        { headers: { "Cache-Control": "no-store" } }
+      );
+    }
     if (url.pathname === "/api/public/site-status") {
       return Response.json({
         gamesDisabled:false, serverMuted:false, browsingDisabled:false,

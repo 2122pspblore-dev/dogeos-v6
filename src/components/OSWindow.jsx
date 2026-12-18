@@ -6,7 +6,7 @@ import './OSWindow.css';
 const TITLES = [
   [/^\/$/, 'NebulaOS Desktop'], [/^\/materials/, 'Apps'], [/^\/docs/, 'Games & Resources'],
   [/^\/search/, 'Browser'], [/^\/settings/, 'Settings'], [/^\/recommended/, 'Recommended'],
-  [/^\/files/, 'DogeFiler'], [/^\/shortcuts/, 'Keyboard Shortcuts'], [/^\/messages/, 'Doge Messages'],
+  [/^\/files/, 'DogeFiler'], [/^\/shortcuts/, 'Keyboard Shortcuts'], [/^\/messages/, 'NebulaOS Messages'],
   [/^\/dashboard/, 'Dashboard Studio'], [/^\/toolbox/, 'Toolbox'], [/^\/pc-center/, 'PC Center'],
   [/^\/game-library/, 'Game Library'], [/^\/student-center/, 'Student Center'], [/^\/social/, 'Social Center'],
   [/^\/remote-desktop/, 'Remote Desktop'], [/^\/collaboration-center/, 'Collaboration Center'],

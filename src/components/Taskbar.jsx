@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { getCachedSpecs, getDeviceSpecs, specsToText } from '../utils/deviceSpecs';
 import {
   AppWindow, BatteryFull, FileText, Table2, Presentation, Globe, Home, Search, Settings, BatteryCharging,
-  Wifi, WifiOff, Music2, X, Youtube, BookOpen, Grid3X3, Power, ChevronUp, Cpu, LockKeyhole, Sparkles, Smile, FolderOpen, Keyboard, Zap, Command, MessagesSquare, Monitor, UsersRound, Compass, Gamepad2, GraduationCap, Wrench, Bell, Layers
+  Wifi, WifiOff, Music2, X, Youtube, BookOpen, Grid3X3, Power, ChevronUp, Cpu, LockKeyhole, Sparkles, Smile, FolderOpen, Keyboard, Zap, Command, Monitor, UsersRound, Compass, Gamepad2, GraduationCap, Wrench, Bell, Layers
 } from 'lucide-react';
 
 function launchAppWindow(path, state, title) {
@@ -29,7 +29,6 @@ const apps = [
   { name: 'PC Center', description: 'Device information and PC tools', icon: Cpu, path: '/pc-center' },
   { name: 'Dashboard Studio', description: 'Build and customize your dashboard', icon: Monitor, path: '/dashboard' },
   { name: 'DogeFiler', description: 'Import, organize, preview and export files', icon: FolderOpen, path: '/files' },
-  { name: 'Doge Messages', description: 'Global chat and private messages', icon: MessagesSquare, path: '/messages' },
   { name: 'Remote Desktop', description: 'Screen sharing and device connection setup', icon: Monitor, path: '/remote-desktop' },
   { name: 'Collaboration Center', description: 'Project workspaces, notes, and team links', icon: UsersRound, path: '/collaboration-center' },
   { name: 'Doge Shortcuts', description: 'Browse all NebulaOS keyboard shortcuts', icon: Keyboard, path: '/shortcuts' },
@@ -575,7 +574,7 @@ export default function Taskbar() {
                 type="button"
                 title={app.name}
                 aria-label={app.name}
-                data-mobile-app={['Home', 'Browser', 'Apps', 'Doge Messages'].includes(app.name) ? 'true' : undefined}
+                data-mobile-app={['Home', 'Browser', 'Apps'].includes(app.name) ? 'true' : undefined}
                 aria-current={active ? 'page' : undefined}
                 onClick={() => openApp(app)}
                 className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 ${active ? 'bg-white/10' : ''}`}

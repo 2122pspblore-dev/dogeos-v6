@@ -66,6 +66,7 @@ export default function Messages() {
   const [osUsername, setOsUsername] = useState(readOSUsername);
   const [authMode, setAuthMode] = useState(() => readOSUsername() ? "login" : "register");
   const [authUsername, setAuthUsername] = useState(readOSUsername);
+  const [localUsernameDraft, setLocalUsernameDraft] = useState("");
   const [authPassword, setAuthPassword] = useState("");
   const [authBusy, setAuthBusy] = useState(false);
   const [appError, setAppError] = useState("");
@@ -176,13 +177,39 @@ export default function Messages() {
           setAuthUsername(localName);
           await startOSSession(localName);
         } else {
-          setAppError("Set your username in your DOGEUB OS profile first. Messages will use it automatically.");
+          setAppError("");
         }
       })
       .catch((error) => { if (alive) setAppError(error.message); })
       .finally(() => { if (alive) setSessionLoading(false); });
     return () => { alive = false; };
   }, []);
+  const createLocalProfile = async (event) => {
+    event.preventDefault();
+    const username = localUsernameDraft.trim();
+    if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
+      setAppError("Choose a username 3–20 characters long using letters, numbers, or underscores.");
+      return;
+    }
+    setAuthBusy(true);
+    setAppError("");
+    try {
+      const data = await apiRequest("/api/messages/os-session", {
+        method: "POST",
+        body: JSON.stringify({ username })
+      });
+      setSession(data.user);
+      setOsUsername(data.user.username);
+      setAuthUsername(data.user.username);
+      setProfileUsername(data.user.username);
+      setNotice("Your local Messages profile is ready as @" + data.user.username + ".");
+    } catch (error) {
+      setAppError(error.message || "Could not create your local profile.");
+    } finally {
+      setAuthBusy(false);
+    }
+  };
+
   useEffect(() => {
     if (!session?.id) return undefined;
     const heartbeat = () => apiRequest("/api/messages/presence", { method: "POST", body: JSON.stringify({}) }).catch(() => {});
@@ -199,7 +226,7 @@ export default function Messages() {
       const data = await apiRequest("/api/messages/conversations");
       setConversations(data.conversations || []);
     } catch (error) {
-      if (error.message && !error.message.startsWith("Sign in to DOGEUB")) setAppError(error.message);
+      if (error.message && !error.message.startsWith("Sign in to NebulaOS")) setAppError(error.message);
     }
   }, []);
 
@@ -824,7 +851,7 @@ export default function Messages() {
               <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-cyan-400/10 blur-[90px]" />
               <div className="relative">
                 <div className="mb-8 flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-100/20 bg-cyan-100/[.08] text-cyan-100 shadow-[0_0_40px_rgba(34,211,238,.12)]"><MessagesSquare size={28} /></div>
-                <p className="text-xs font-semibold tracking-[.25em] text-cyan-100/70">DOGEUB · COMMUNICATIONS</p>
+                <p className="text-xs font-semibold tracking-[.25em] text-cyan-100/70">NEBULAOS · COMMUNICATIONS</p>
                 <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">Say it here.</h1>
                 <p className="mt-4 max-w-lg text-sm leading-7 text-white/55">A browser-local chat space for NebulaOS. Messages, profiles, groups, and supported DogeFiler attachments stay in this browser.</p>
                 <div className="mt-8 space-y-3">
@@ -840,8 +867,13 @@ export default function Messages() {
               <div className="rounded-2xl border border-cyan-100/15 bg-cyan-100/[.04] p-5">
                 <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-100/20 bg-cyan-100/[.08] text-cyan-100"><MessagesSquare size={22} /></div>
                 <h2 className="text-2xl font-bold">Your NebulaOS profile</h2>
-                <p className="mt-2 text-sm leading-6 text-white/55">Messages uses your OS username and saves its data only in this browser. No separate Messages password is required.</p>
-                {osUsername ? <p className="mt-4 rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-cyan-100">Signed in as @{osUsername}</p> : null}
+                <p className="mt-2 text-sm leading-6 text-white/55">Choose a username for Messages. Your profile and chats are saved only in this browser; no password is required.</p>
+                {osUsername ? <p className="mt-4 rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-cyan-100">Signed in as @{osUsername}</p> : (
+                  <form onSubmit={createLocalProfile} className="mt-4 space-y-3">
+                    <label className="block"><span className="mb-2 block text-xs font-semibold text-white/65">Choose your Messages username</span><input value={localUsernameDraft} onChange={(event) => setLocalUsernameDraft(event.target.value)} minLength={3} maxLength={20} pattern="[A-Za-z0-9_]{3,20}" required autoComplete="username" placeholder="e.g. NebulaUser" className="w-full rounded-xl border border-white/10 bg-black/20 px-3 py-3 text-sm text-white outline-none focus:border-cyan-100/30" /></label>
+                    <button type="submit" disabled={authBusy} className="w-full rounded-xl bg-cyan-100 px-4 py-3 text-sm font-bold text-slate-950 transition hover:bg-white disabled:opacity-50">{authBusy ? "Creating profile…" : "Create local profile"}</button>
+                  </form>
+                )}
                 {appError ? <div role="alert" className="mt-4 rounded-xl border border-rose-300/20 bg-rose-300/[.06] px-3 py-2.5 text-xs leading-5 text-rose-100/90"><p>{appError}</p><button type="button" onClick={() => window.location.reload()} className="mt-3 rounded-lg border border-rose-100/20 px-3 py-1.5 font-semibold text-rose-50 transition hover:bg-rose-100/10">Retry connection</button></div> : null}
                 <p className="mt-4 text-[11px] leading-5 text-white/35">Your DMs, groups, and profile use this browser-local username.</p>
               </div>
@@ -858,7 +890,7 @@ export default function Messages() {
         <header className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-slate-950/65 px-4 py-3 shadow-[0_12px_48px_rgba(0,0,0,.16)] backdrop-blur-2xl sm:px-5">
           <div className="flex min-w-0 items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-100/20 bg-cyan-100/[.08] text-cyan-100"><MessagesSquare size={21} /></div>
-            <div className="min-w-0"><h1 className="truncate text-lg font-bold tracking-tight">Doge Messages</h1><p className="text-[11px] text-white/35">Local profile: @{session.username}</p></div>
+            <div className="min-w-0"><h1 className="truncate text-lg font-bold tracking-tight">NebulaOS Messages</h1><p className="text-[11px] text-white/35">Local profile: @{session.username}</p></div>
           </div>
           <div className="flex items-center gap-2">
             <button type="button" onClick={enableDesktopNotifications} disabled={desktopNotifications === "unsupported"} title={desktopNotifications === "granted" ? "Desktop alerts are enabled when this tab is in the background" : desktopNotifications === "denied" ? "Notifications are blocked in browser site settings" : "Enable desktop message alerts"} aria-label="Enable desktop message notifications" className="flex h-10 items-center gap-2 rounded-xl border border-cyan-100/15 bg-cyan-100/[.05] px-3 text-[11px] font-semibold text-cyan-50/80 transition hover:bg-cyan-100/10 disabled:cursor-not-allowed disabled:opacity-40"><BellRing size={15} />{desktopNotifications === "granted" ? "Alerts on" : desktopNotifications === "denied" ? "Alerts blocked" : desktopNotifications === "unsupported" ? "No alerts" : "Enable alerts"}</button>

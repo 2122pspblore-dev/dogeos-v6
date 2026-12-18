@@ -257,7 +257,7 @@ export const meta = [
   {
     option: 'Default',
     value: {
-      tabName: 'nebula-ring-3121',
+      tabName: 'NebulaOS',
       tabIcon: './icon.svg',
     },
   },

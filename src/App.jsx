@@ -10,7 +10,6 @@ import PanicButton from './components/PanicButton';
 import Taskbar from './components/Taskbar';
 import OSWindow from './components/OSWindow';
 import AppWindowManager from './components/AppWindowManager';
-import AdminPanelWindow from './components/AdminPanelWindow';
 import PatchLogs from './components/PatchLogs';
 import AdminAnnouncement from './components/AdminAnnouncement';
 import LockScreen from './components/LockScreen';
@@ -306,7 +305,7 @@ const ThemedApp = memo(() => {
             <p className="mt-5 text-[10px] font-bold uppercase tracking-[.25em] text-cyan-200">NebulaOS status</p>
             <h1 className="mt-2 text-2xl font-bold sm:text-3xl">Temporarily unavailable</h1>
             <p className="mt-3 text-sm leading-6 text-white/60">{siteStatus.maintenanceMessage || 'NebulaOS is temporarily unavailable while we perform maintenance. Please check back soon.'}</p>
-            <p className="mt-5 text-xs text-white/30">Please check back later. Signed-in administrators can open the Admin Panel from the Start menu.</p>
+            <p className="mt-5 text-xs text-white/30">Please check back later.</p>
             <a href="/messages" className="mt-5 inline-flex rounded-xl border border-cyan-200/20 px-4 py-2.5 text-xs font-semibold text-cyan-100 transition hover:bg-cyan-200/[.06]">Administrator sign-in</a>
           </section>
         </main>
@@ -327,7 +326,6 @@ const ThemedApp = memo(() => {
       <Taskbar />
       <AppWindowManager />
       <DogeAssistant />
-      <AdminPanelWindow />
       <DogeHub />
       <DogeNexus />
       <EmojiWidgets />

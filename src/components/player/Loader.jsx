@@ -88,7 +88,8 @@ const Loader = ({ theme, app }) => {
           ref={gmRef}
           onContextMenu={(e) => e.preventDefault()}
           className="w-full flex-grow"
-          sandbox="allow-scripts allow-forms allow-popups allow-modals allow-pointer-lock"\n          referrerPolicy="no-referrer"
+          sandbox="allow-scripts allow-forms allow-popups allow-modals allow-pointer-lock"
+          referrerPolicy="no-referrer"
         />
       ) : (
         <Search config={{ url: app?.url, ui: false, zoom: zoom, alerts: false }} />

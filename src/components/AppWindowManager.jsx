@@ -3,14 +3,13 @@ import { AppWindow, X } from 'lucide-react';
 import OSWindow from './OSWindow';
 
 const MAX_APP_WINDOWS = 8;
-const MESSAGES_BUILD = '20261218-local-v2';
 
 function titleForPath(path, fallback) {
   if (fallback) return fallback;
   const titles = [
     [/^\/materials/, 'Apps'], [/^\/docs/, 'Games & Resources'], [/^\/search/, 'Browser'],
     [/^\/settings/, 'Settings'], [/^\/recommended/, 'Recommended'], [/^\/files/, 'DogeFiler'],
-    [/^\/shortcuts/, 'Keyboard Shortcuts'], [/^\/messages/, 'NebulaOS Messages'],
+    [/^\/shortcuts/, 'Keyboard Shortcuts'],
     [/^\/dashboard/, 'Dashboard Studio'], [/^\/toolbox/, 'Toolbox'], [/^\/pc-center/, 'PC Center'],
     [/^\/game-library/, 'Game Library'], [/^\/student-center/, 'Student Center'],
     [/^\/social/, 'Social Center'], [/^\/remote-desktop/, 'Remote Desktop'],
@@ -24,7 +23,6 @@ function titleForPath(path, fallback) {
 function makeWindowUrl(path, state) {
   const target = new URL(path, window.location.origin);
   target.searchParams.set('dogeub-window', '1');
-  if (target.pathname === '/messages') target.searchParams.set('nebula-messages-build', MESSAGES_BUILD);
   if (typeof state?.url === 'string' && state.url.trim()) {
     target.searchParams.set('dogeub-url', state.url.trim());
   }

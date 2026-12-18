@@ -41,7 +41,6 @@ const importSettings = () => import('./pages/Settings');
 const importRecommended = () => import('./pages/Recommended');
 const importFiles = () => import('./pages/Files');
 const importShortcuts = () => import('./pages/Shortcuts');
-const importMessages = () => import('./pages/Messages');
 const importDashboardStudio = () => import('./pages/DashboardStudio');
 const importToolbox = () => import('./pages/Toolbox');
 const importPCCenter = () => import('./pages/PCCenter');
@@ -60,7 +59,6 @@ const Settings = lazyLoad(importSettings);
 const Recommended = lazyLoad(importRecommended);
 const Files = lazyLoad(importFiles);
 const Shortcuts = lazyLoad(importShortcuts);
-const Messages = lazyLoad(importMessages);
 const DashboardStudio = lazyLoad(importDashboardStudio);
 const Toolbox = lazyLoad(importToolbox);
 const PCCenter = lazyLoad(importPCCenter);
@@ -227,7 +225,6 @@ const ThemedApp = memo(() => {
       { path: '/recommended', element: <Recommended /> },
       { path: '/files', element: <Files /> },
       { path: '/shortcuts', element: <Shortcuts /> },
-      { path: '/messages', element: <Messages /> },
       { path: '/dashboard', element: <DashboardStudio /> },
       { path: '/toolbox', element: <Toolbox /> },
       { path: '/pc-center', element: <PCCenter /> },
@@ -269,7 +266,7 @@ const ThemedApp = memo(() => {
   if (isEmbeddedAppWindow) {
     const embeddedContent = siteStatus.banned
       ? <SiteControlNotice title="NebulaOS access disabled" detail={siteStatus.banReason || 'An administrator has disabled access for this NebulaOS account.'} />
-      : siteStatus.maintenanceMode && !siteStatus.maintenanceAdmin && (location.pathname !== '/messages' || siteStatus.maintenanceAuthenticated)
+      : siteStatus.maintenanceMode && !siteStatus.maintenanceAdmin && true
         ? <SiteControlNotice title="Temporarily unavailable" detail={siteStatus.maintenanceMessage || 'NebulaOS is temporarily unavailable while we perform maintenance.'} />
         : siteStatus.gamesDisabled && ['/docs', '/docs/r', '/game-library'].includes(location.pathname)
           ? <SiteControlNotice title="Games are temporarily disabled" detail="A NebulaOS administrator has closed the Games section. Please try again later." />
@@ -306,7 +303,6 @@ const ThemedApp = memo(() => {
             <h1 className="mt-2 text-2xl font-bold sm:text-3xl">Temporarily unavailable</h1>
             <p className="mt-3 text-sm leading-6 text-white/60">{siteStatus.maintenanceMessage || 'NebulaOS is temporarily unavailable while we perform maintenance. Please check back soon.'}</p>
             <p className="mt-5 text-xs text-white/30">Please check back later.</p>
-            <a href="/messages" className="mt-5 inline-flex rounded-xl border border-cyan-200/20 px-4 py-2.5 text-xs font-semibold text-cyan-100 transition hover:bg-cyan-200/[.06]">Administrator sign-in</a>
           </section>
         </main>
       ) : siteStatus.gamesDisabled && ['/docs', '/docs/r', '/game-library'].includes(location.pathname) ? (

@@ -58,9 +58,16 @@ export default async function handler(req, res) {
       });
 
       const payload = await upstream.text();
-      if ([502, 503, 504].includes(upstream.status) && attempt < 2) {
+      let payloadJson = null;
+      try { payloadJson = JSON.parse(payload); } catch {}
+      const emptyModelResponse = payload.trim().length === 0 || payloadJson?.error === "Doge AI returned an empty response.";
+      if (([502, 503, 504].includes(upstream.status) || (upstream.ok && emptyModelResponse)) && attempt < 2) {
         await wait(300 * (2 ** attempt));
         continue;
+      }
+
+      if (upstream.ok && emptyModelResponse) {
+        return res.status(502).json({ error: "Doge AI returned an empty response after retries. Please try again." });
       }
 
       const contentType = upstream.headers.get("content-type");
